@@ -12,7 +12,7 @@ def load_model_spectra_catalog():
     base = Path(resources.files('seda.models_aux'))
 
     # get available models from the API
-    available_models = seda.models.Models().available_models
+    available_models = seda.models.AtmosphericModels().available_models
 
     catalog = []
 
