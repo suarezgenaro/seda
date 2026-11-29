@@ -37,7 +37,7 @@ def plot_chi2_fit(output_chi2, N_best_fits=1, xlog=False, ylog=True, xrange=None
 	- yrange : list or array, optional (default is full range in ``xrange``)
 		Vertical range of the plot.
 	- plot_title : str, optional
-		Title for the plot which, if not provided, will be '``models.Models(model).name`` Atmospheric Models'.
+		Title for the plot which, if not provided, will be '``models.AtmosphericModels(model).name`` Atmospheric Models'.
 	- ori_res : {``True``, ``False``}, optional (default ``False``)
 		Plot (``True``) or do not plot (``False``) model spectra with the original resolution.
 	- model_dir_ori : str, list, or array
@@ -251,7 +251,7 @@ def plot_chi2_fit(output_chi2, N_best_fits=1, xlog=False, ylog=True, xrange=None
 	ax[0].grid(True, which='both', color='gainsboro', linewidth=0.5, alpha=1.0)
 	ax[0].set_ylabel(r'$F_\lambda\ ($erg s$^{-1}$ cm$^{-2}$ $\AA^{-1}$)', size=12)
 	if plot_title is None:
-		ax[0].set_title(f'{models.Models(model).name} Atmospheric Models')
+		ax[0].set_title(f'{models.AtmosphericModels(model).name} Atmospheric Models')
 	else:
 		ax[0].set_title(plot_title)
 
@@ -715,7 +715,7 @@ def plot_bayes_fit(output_bayes, xlog=False, ylog=True, xrange=None, yrange=None
 	ax[0].legend(loc='best', prop={'size': 6}, handlelength=1.5, handletextpad=0.5, labelspacing=0.5) 
 	ax[0].grid(True, which='both', color='gainsboro', linewidth=0.5, alpha=1.0)
 	ax[0].set_ylabel(r'$F_\lambda\ ($erg s$^{-1}$ cm$^{-2}$ $\AA^{-1}$)', size=12)
-	ax[0].set_title(f'{models.Models(model).name} Atmospheric Models')
+	ax[0].set_title(f'{models.AtmosphericModels(model).name} Atmospheric Models')
 
 	#------------------------
 	# residuals
@@ -761,12 +761,12 @@ def plot_model_coverage(model, xparam, yparam, model_dir=None, params_ranges=Non
 	Parameters:
 	-----------
 	- model : str
-		Atmospheric models. See available models in :attr:`~seda.models.Models.available_models`.
+		Atmospheric models. See available models in :attr:`~seda.models.AtmosphericModels.available_models`.
 	- xparam : str
-		Parameter in ``model`` to be plotted in the horizontal axis. :attr:`~seda.models.Models.params_unique`
+		Parameter in ``model`` to be plotted in the horizontal axis. :attr:`~seda.models.AtmosphericModels.params_unique`
 		provides more details about available parameters for ``model``.
 	- yparam : str
-		Parameter in ``model`` to be plotted in the vertical axis. :attr:`~seda.models.Models.params_unique`
+		Parameter in ``model`` to be plotted in the vertical axis. :attr:`~seda.models.AtmosphericModels.params_unique`
 		provides more details about available parameters for ``model``.
 	- model_dir : str or list, optional
 		Path to the directory (str or list) or directories (as a list) containing model spectra 
@@ -814,7 +814,7 @@ def plot_model_coverage(model, xparam, yparam, model_dir=None, params_ranges=Non
 	path_plots = os.path.dirname(__file__)
 
 	# verify model is recognized
-	available_models = models.Models().available_models
+	available_models = models.AtmosphericModels().available_models
 	if model not in available_models: 
 		raise Exception(f'"{model}" models are not recognized. '
 		                f'Available models: \n          {available_models}')
@@ -851,7 +851,7 @@ def plot_model_coverage(model, xparam, yparam, model_dir=None, params_ranges=Non
 
 	plt.xlabel(xparam)
 	plt.ylabel(yparam)
-	plt.title(f'{models.Models(model).name} Atmospheric Models')
+	plt.title(f'{models.AtmosphericModels(model).name} Atmospheric Models')
 
 	if save:
 		if out_file is None:
@@ -871,7 +871,7 @@ def plot_model_resolution(model, spectra_name_full, xlog=True, ylog=False, xrang
 	Parameters:
 	-----------
 	- model : str
-		Atmospheric models. See available models in :attr:`~seda.models.Models.available_models`.
+		Atmospheric models. See available models in :attr:`~seda.models.AtmosphericModels.available_models`.
 	- spectra_name_full: str, list, or array
 		Spectra file names with full path.
 	- xlog : {``True``, ``False``}, optional (default ``True``)
@@ -971,7 +971,7 @@ def plot_model_resolution(model, spectra_name_full, xlog=True, ylog=False, xrang
 		if delta_wl_log: plt.ylabel(r'$\Delta(\log\lambda)$', size=12)
 		else: plt.ylabel(r'$\Delta\lambda$', size=12)
 
-	plt.title(f'{models.Models(model).name} Atmospheric Models')
+	plt.title(f'{models.AtmosphericModels(model).name} Atmospheric Models')
 
 	if save:
 		if out_file is None: plt.savefig(f'{model}_resolution.pdf', bbox_inches='tight')

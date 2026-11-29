@@ -12,7 +12,7 @@ from importlib import resources
 from sys import exit
 
 ##########################
-class Models:
+class AtmosphericModels:
 	'''
 	Description:
 	------------
@@ -22,7 +22,7 @@ class Models:
 	-----------
 	- model : str, optional.
 		Atmospheric models for which basic information will be read. 
-		See available models with :attr:`~seda.models.Models.available_models`.
+		See available models with :attr:`~seda.models.AtmosphericModels.available_models`.
 
 	Attributes:
 	-----------
@@ -48,7 +48,7 @@ class Models:
 	>>> import seda
 	>>> 
 	>>> # see available atmospheric models
-	>>> seda.Models().available_models
+	>>> seda.models.AtmosphericModels().available_models
 	    ['BT-Settl',
 	     'ATMO2020',
 	     'Sonora_Elf_Owl',
@@ -59,11 +59,11 @@ class Models:
 	     'LB23']
 	>>> 
 	>>> # see link to the reference paper
-	>>> seda.Models('Sonora_Elf_Owl').ADS
+	>>> seda.models.AtmosphericModels('Sonora_Elf_Owl').ADS
 	    'https://ui.adsabs.harvard.edu/abs/2024ApJ...963...73M/abstract'
 	>>> 
 	>>> # see free parameters in one of the models
-	>>> seda.Models('Sonora_Elf_Owl').free_params
+	>>> seda.models.AtmosphericModels('Sonora_Elf_Owl').free_params
 	    ['Teff', 'logg', 'logKzz', 'Z', 'CtoO']
 
 	Author: Genaro Suárez
@@ -242,7 +242,7 @@ class EvolutionaryModels:
 	columns = None
 	units = None
 
-	#basically the same as Models class, but for evolutionary models
+	# basically the same as AtmosphericModels class, but for evolutionary models
 	def __init__(self, model=None):
 
 		# path to evolutionary model folders
@@ -397,7 +397,7 @@ def separate_params(model, spectra_name, save_results=False, out_file=None):
 	-----------
 	- model : str
 		Atmospheric model to use. See available models in
-		:attr:`~seda.models.Models.available_models`.
+		:attr:`~seda.models.AtmosphericModels.available_models`.
 	- spectra_name : array or list
 		Model spectra names (without full path).
 	- save_results : {``True``, ``False``}, optional (default ``False``)
@@ -447,7 +447,7 @@ def separate_params(model, spectra_name, save_results=False, out_file=None):
 	params = plugin._separate_params(spectra_name)
 
 	# sort params in the same order as free_params in the JSON file
-	free_params = Models(model).free_params
+	free_params = AtmosphericModels(model).free_params
 
 	params = reorder_dict(params, free_params)
 
@@ -474,7 +474,7 @@ def read_model_spectrum(spectrum_name_full, model, model_wl_range=None):
 	-----------
 	- model : str
 		Atmospheric model to use. See available models in
-		:attr:`~seda.models.Models.available_models`.
+		:attr:`~seda.models.AtmosphericModels.available_models`.
 	- spectrum_name_full: str
 		Spectrum file name with full path.
 	- model_wl_range : float array, optional
@@ -496,7 +496,7 @@ def read_model_spectrum(spectrum_name_full, model, model_wl_range=None):
 	'''
 
 	# verify the input model is available
-	if model not in Models().available_models: raise Exception(f'Models "{model}" are not recognized. Available models: \n          {Models().available_models}')
+	if model not in AtmosphericModels().available_models: raise Exception(f'Models "{model}" are not recognized. Available models: \n          {AtmosphericModels().available_models}')
 
 	# load plugin (and config if needed)
 	_, plugin = _load_model(model)
@@ -560,7 +560,7 @@ def read_PT_profile(filename, model):
 	-----------
 	- model : str
 		Atmospheric model to use. See available models in
-		:attr:`~seda.models.Models.available_models`.
+		:attr:`~seda.models.AtmosphericModels.available_models`.
 	- filename: str
 		Spectrum file name with full path.
 
@@ -823,7 +823,7 @@ def spectra_name_short(model, spectra_name):
 
 	short_name = []
 
-	trim = getattr(Models(model), "filename_trim", None)
+	trim = getattr(AtmosphericModels(model), "filename_trim", None)
 	
 	for spectrum_name in spectra_name:
 		if trim:

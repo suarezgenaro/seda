@@ -63,7 +63,7 @@ def test_coverage_pickle_files_exist():
 	"""Check that each model has its coverage pickle file."""
 
 	# available models
-	available_models = seda.models.Models().available_models
+	available_models = seda.models.AtmosphericModels().available_models
 
 	# base path to models_aux
 	base = Path(resources.files("seda.models_aux"))
@@ -104,7 +104,7 @@ def test_read_model_spectrum(model, spectrum_file):
 	assert len(spectrum['wl_model']) > 0, (
 		f"No data read for spectrum {os.path.basename(spectrum_file)} by {model} models")
 
-@pytest.mark.parametrize("model", seda.models.Models().available_models)
+@pytest.mark.parametrize("model", seda.models.AtmosphericModels().available_models)
 def test_select_model_spectra(model):
 	"""Check that example spectra can be selected for each available model."""
 
@@ -112,7 +112,7 @@ def test_select_model_spectra(model):
 	model_dir = str(Path(resources.files("seda.models_aux")) / model)
 
 	# filename pattern from model config
-	pattern = seda.models.Models(model).filename_pattern
+	pattern = seda.models.AtmosphericModels(model).filename_pattern
 
 	# select spectra using utility function
 	result = seda.utils.select_model_spectra(model, model_dir, filename_pattern=pattern)

@@ -287,7 +287,7 @@ class ModelOptions:
 	- model : str, optional (required if a model spectrum is not provided via `wl_model` 
 		and `flux_model` or for nested sampling)
 		Label for any of the available atmospheric models.
-		See more info in :class:`~seda.models.Models`.
+		See more info in :class:`~seda.models.AtmosphericModels`.
 	- model_dir : str, list, or array, optional (required if a model spectrum is not provided 
 		via `wl_model` and `flux_model` or for nested sampling)
 		Path to the directory (str, list, or array) or directories (as a list or array) containing 
@@ -374,8 +374,8 @@ class ModelOptions:
 		if (wl_model is None) & (flux_model is None): # when a model spectrum is not explicitly provided
 			if model is None: raise Exception(f'"model" must be provided')
 			if model_dir is None: raise Exception(f'"model_dir" must be provided')
-			if model not in models.Models().available_models: raise Exception(f'Models "{model}" are not recognized. Available models:'
-			                                                                  f'\n{models.Models().available_models}')
+			if model not in models.AtmosphericModels().available_models: raise Exception(f'Models "{model}" are not recognized. Available models:'
+			                                                                  f'\n{models.AtmosphericModels().available_models}')
 
 		# when only one directory with models is given
 		if model_dir is not None:
@@ -735,9 +735,9 @@ class Chi2Options:
 		if (model is not None) & (model_dir is not None):
 			# read the model spectra names in the input folders and meeting the indicated parameter ranges 
 			if not skip_convolution and not skip_syn_phot:
-				filename_pattern = models.Models(model).filename_pattern # to be used to select files with original names
+				filename_pattern = models.AtmosphericModels(model).filename_pattern # to be used to select files with original names
 			else:
-				filename_pattern = models.Models(model).filename_pattern+'*' # to be used to select files with original names plus the suffix added when convolved spectra were saved
+				filename_pattern = models.AtmosphericModels(model).filename_pattern+'*' # to be used to select files with original names plus the suffix added when convolved spectra were saved
 
 			out_select_model_spectra = utils.select_model_spectra(model=model, model_dir=model_dir, params_ranges=params_ranges, filename_pattern=filename_pattern)
 			spectra_name_full = out_select_model_spectra['spectra_name_full']
@@ -1332,7 +1332,7 @@ class BayesOptions:
 			params = utils.best_chi2_fits(chi2_pickle_file, N_best_fits=1)['params']
 
 			# grid values around the best fit (which is also a grid node)
-			params_models = models.Models(model).params_unique
+			params_models = models.AtmosphericModels(model).params_unique
 			params_ranges = {}
 			for param in params_models: # for each free parameter in the grid
 				params_ranges[param] = utils.find_two_around_node(params_models[param], params[param])
@@ -1349,14 +1349,14 @@ class BayesOptions:
 					print(f'\nFor input spectrum {i+1} of {N_spectra}')
 					if not skip_convolution: # read and convolve original model spectra
 						# set filename_pattern to look for model spectra
-						filename_pattern.append(models.Models(model).filename_pattern)
+						filename_pattern.append(models.AtmosphericModels(model).filename_pattern)
 						grid_each = utils.read_grid(model=model, model_dir=model_dir, params_ranges=params_ranges, 
 						                            convolve=True, res=res[i], lam_res=lam_res[i], fit_wl_range=fit_wl_range[i], 
 						                            wl_resample=wl_spectra[i], disp_wl_range=disp_wl_range[i],
 						                            path_save_spectra_conv=path_save_spectra_conv)
 					else: # read model spectra already convolved to the data resolution
 						# set filename_pattern to look for model spectra with the corresponding resolution
-						filename_pattern.append(models.Models(model).filename_pattern+f'_R{res[i]}at{lam_res[i]}um.nc')
+						filename_pattern.append(models.AtmosphericModels(model).filename_pattern+f'_R{res[i]}at{lam_res[i]}um.nc')
 						grid_each = utils.read_grid(model=model, model_dir=model_dir, params_ranges=params_ranges, 
 						                            res=res[i], lam_res=lam_res[i], 
 						                            fit_wl_range=fit_wl_range[i], wl_resample=wl_spectra[i], 
@@ -1378,7 +1378,7 @@ class BayesOptions:
 					      f'the model wavelength range, so they will be ignored in the fits.')
 
 				# set filename_pattern to look for model spectra
-				filename_pattern = [models.Models(model).filename_pattern]
+				filename_pattern = [models.AtmosphericModels(model).filename_pattern]
 				grid_phot = utils.read_grid_phot(model=model, model_dir=model_dir, params_ranges=params_ranges, filters=filters_fit, svo_data=svo_data)
 				grid_phot = [grid_phot] # grid as list to follow structure from then fit_spectra
 
@@ -1523,7 +1523,7 @@ def select_filters_for_fit(model, fit_phot_range, filters):
 	model_path = path_models_aux / model
 
 	# look for model spectrum
-	filename_pattern = models.Models(model).filename_pattern	
+	filename_pattern = models.AtmosphericModels(model).filename_pattern
 	spectrum_file = fnmatch.filter(os.listdir(model_path),
 		                           filename_pattern)
 
