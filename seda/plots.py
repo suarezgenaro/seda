@@ -750,7 +750,7 @@ def plot_bayes_fit(output_bayes, xlog=False, ylog=True, xrange=None, yrange=None
 	return fig, ax 
 
 ##########################
-def plot_model_coverage(model, xparam, yparam, model_dir=None, params_ranges=None, 
+def plot_atmospheric_coverage(model, xparam, yparam, model_dir=None, params_ranges=None, 
 	                    xrange=None, yrange=None, xlog=False, ylog=False, 
 	                    out_file=None, save=False):
 	'''
@@ -806,7 +806,7 @@ def plot_model_coverage(model, xparam, yparam, model_dir=None, params_ranges=Non
 	>>> model_dir = ['my_path/CEQ_spectra/', 
 	>>>              'my_path/NEQ_weak_spectra/', 
 	>>>              'my_path/NEQ_strong_spectra/']
-	>>> seda.plot_model_coverage(model=model, model_dir=model_dir, xparam='Teff', yparam='logg')
+	>>> seda.plots.plot_atmospheric_coverage(model=model, model_dir=model_dir, xparam='Teff', yparam='logg')
 
 	Author: Genaro Suárez
 	'''
