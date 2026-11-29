@@ -750,7 +750,7 @@ def plot_bayes_fit(output_bayes, xlog=False, ylog=True, xrange=None, yrange=None
 	return fig, ax 
 
 ##########################
-def plot_model_coverage(model, xparam, yparam, model_dir=None, params_ranges=None, 
+def plot_atmospheric_coverage(model, xparam, yparam, model_dir=None, params_ranges=None, 
 	                    xrange=None, yrange=None, xlog=False, ylog=False, 
 	                    out_file=None, save=False):
 	'''
@@ -806,7 +806,7 @@ def plot_model_coverage(model, xparam, yparam, model_dir=None, params_ranges=Non
 	>>> model_dir = ['my_path/CEQ_spectra/', 
 	>>>              'my_path/NEQ_weak_spectra/', 
 	>>>              'my_path/NEQ_strong_spectra/']
-	>>> seda.plot_model_coverage(model=model, model_dir=model_dir, xparam='Teff', yparam='logg')
+	>>> seda.plots.plot_atmospheric_coverage(model=model, model_dir=model_dir, xparam='Teff', yparam='logg')
 
 	Author: Genaro Suárez
 	'''
@@ -861,7 +861,7 @@ def plot_model_coverage(model, xparam, yparam, model_dir=None, params_ranges=Non
 	return fig, ax 
 
 ##########################
-def plot_model_resolution(model, spectra_name_full, xlog=True, ylog=False, xrange=None, yrange=None, 
+def plot_atmospheric_resolution(model, spectra_name_full, xlog=True, ylog=False, xrange=None, yrange=None, 
 	                      delta_wl_log=False, resolving_power=True, out_file=None, save=False):
 	'''
 	Description:
@@ -906,7 +906,7 @@ def plot_model_resolution(model, spectra_name_full, xlog=True, ylog=False, xrang
 	>>> # plot and save the resolving power of a Sonora Diamondback model spectrum
 	>>> model = 'Sonora_Diamondback'
 	>>> spectra_name_full = 'my_path/t1000g1000f1_m0.0_co1.0.spec'
-	>>> seda.plot_model_resolution(model, spectra_name_full, save=True)
+	>>> seda.plots.plot_atmospheric_resolution(model, spectra_name_full, save=True)
 
 	Author: Genaro Suárez
 	'''

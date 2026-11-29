@@ -88,7 +88,7 @@ Atmospheric and Evolutionary Models
   - :func:`~seda.utils.generate_model_spectrum`: Generates a synthetic spectrum with any parameters (within the grid coverage) from the indicated atmospheric models using interpolation techniques.
   - :func:`~seda.utils.read_model_spectrum`: Reads a synthetic spectrum from :ref:`models`.
   - :func:`~seda.utils.separate_params`: Extracts parameters from model spectra file names.
-  - :func:`~seda.plots.plot_model_coverage` and :func:`~seda.plots.plot_model_resolution`: Visualize parameters' coverage and resolution of :ref:`models` (see `tutorial_models_examination <https://seda.readthedocs.io/en/latest/notebooks/tutorial_models_examination.html>`_).
+  - :func:`~seda.plots.plot_atmospheric_coverage` and :func:`~seda.plots.plot_atmospheric_resolution`: Visualize parameters' coverage and resolution of :ref:`models` (see `tutorial_atmospheric_models_examination <https://seda.readthedocs.io/en/latest/notebooks/tutorial_atmospheric_models_examination.html>`_).
   - :func:`~seda.plots.plot_evolutionary_coverage`: Visualize three free parameters (horizontal, vertical, and auxiliary color axes) bundled in :ref:`evolutionary_models` tables (see `tutorial_evolutionary_models_examination <https://seda.readthedocs.io/en/latest/notebooks/tutorial_evolutionary_models_examination.html>`_).
 
 .. _models:
@@ -96,7 +96,7 @@ Atmospheric and Evolutionary Models
 Available Atmospheric Models
 ----------------------------
 
-:math:`\texttt{SEDA}` can use several modern and widely used atmospheric models, as indicated below. Check out `tutorial_models_examination <https://seda.readthedocs.io/en/latest/notebooks/tutorial_models_examination.html>`_ to see the parameters' coverage and resolution of the models.
+:math:`\texttt{SEDA}` can use several modern and widely used atmospheric models, as indicated below. Check out `tutorial_atmospheric_models_examination <https://seda.readthedocs.io/en/latest/notebooks/tutorial_atmospheric_models_examination.html>`_ to see the parameters' coverage and resolution of the models.
 
 Sonora Flame Skimmer 
 ++++++++++++++++++++
