@@ -861,7 +861,7 @@ def plot_atmospheric_coverage(model, xparam, yparam, model_dir=None, params_rang
 	return fig, ax 
 
 ##########################
-def plot_model_resolution(model, spectra_name_full, xlog=True, ylog=False, xrange=None, yrange=None, 
+def plot_atmospheric_resolution(model, spectra_name_full, xlog=True, ylog=False, xrange=None, yrange=None, 
 	                      delta_wl_log=False, resolving_power=True, out_file=None, save=False):
 	'''
 	Description:
@@ -906,7 +906,7 @@ def plot_model_resolution(model, spectra_name_full, xlog=True, ylog=False, xrang
 	>>> # plot and save the resolving power of a Sonora Diamondback model spectrum
 	>>> model = 'Sonora_Diamondback'
 	>>> spectra_name_full = 'my_path/t1000g1000f1_m0.0_co1.0.spec'
-	>>> seda.plot_model_resolution(model, spectra_name_full, save=True)
+	>>> seda.plots.plot_atmospheric_resolution(model, spectra_name_full, save=True)
 
 	Author: Genaro Suárez
 	'''
